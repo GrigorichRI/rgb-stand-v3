@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подставка для наушников с RGB подсветкой | Ночник-светильник для геймерского стола</title>
+<meta name="description" content="RGB подставка для наушников с подсветкой — ночник, светильник и органайзер для геймерского стола. 10 режимов свечения, сенсорное управление, разборная конструкция. Закажите стильную подставку для наушников RGB прямо сейчас!">
+<meta name="keywords" content="подставка для наушников, RGB подставка, ночник, светильник, RGB подсветка, геймерская подставка, подставка для наушников с подсветкой, органайзер для стола, игровая подставка, настольный ночник, купить подставку для наушников, RGB светильник на стол">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; color: #fff; line-height: 1.6; overflow-x: hidden; }
+  
+  /* Анимированный фон (слайд-шоу из бесплатных стоков) */
+  .bg-slideshow { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; }
+  .bg-img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 2.5s ease-in-out;
+  }
+  .bg-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+    background: linear-gradient(135deg, rgba(10, 5, 20, 0.88) 0%, rgba(20, 10, 30, 0.82) 50%, rgba(8, 4, 16, 0.9) 100%);
+    backdrop-filter: blur(4px);
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  .glass-card {
+    background: rgba(22, 18, 28, 0.65); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 30px;
+    transition: border-color 0.3s;
+  }
+  .glass-card:hover { border-color: rgba(251, 146, 60, 0.3); }
+
+  .btn {
+    display: inline-block; padding: 18px 40px;
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #111; text-decoration: none; border-radius: 14px; font-weight: 800; font-size: 18px;
+    text-transform: uppercase; letter-spacing: 1px; transition: transform 0.2s, box-shadow 0.2s;
+    border: none; cursor: pointer; text-align: center; width: 100%;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(249, 115, 22, 0.45); }
+
+  .urgency-badge {
+    display: inline-block; padding: 10px 18px; background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; border-radius: 10px;
+    font-size: 15px; font-weight: 600; margin-bottom: 24px; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+  .section-title { text-align: center; font-size: clamp(28px, 4vw, 42px); margin-bottom: 50px; color: #fff; }
+  .section-title span { color: #fb923c; }
+
+  section { padding: 80px 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .usp-list { list-style: none; margin-bottom: 30px; }
+  .usp-list li { display: flex; align-items: center; margin-bottom: 15px; font-size: 16px; color: #e5e7eb; }
+  .usp-list li::before { content: '✓'; color: #4ade80; font-weight: bold; margin-right: 12px; font-size: 20px; }
+  .usp-list li.negative::before { content: '✕'; color: #ef4444; }
+
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .gallery-img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.3s; }
+  .gallery-img:hover { transform: scale(1.03); }
+
+  .review-card { display: flex; flex-direction: column; gap: 15px; }
+  .review-header { display: flex; align-items: center; gap: 15px; }
+  .review-avatar {
+    width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+    background: #374151; flex-shrink: 0;
+  }
+  .stars { color: #fbbf24; font-size: 16px; letter-spacing: 2px; }
+
+  .faq-item { margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(0,0,0,0.35); overflow: hidden; }
+  .faq-q { padding: 20px 24px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
+  .faq-q:hover { color: #fb923c; }
+  .faq-q::after { content: '+'; font-size: 22px; color: #fb923c; transition: transform 0.3s; }
+  .faq-item.active .faq-q::after { content: '−'; }
+  .faq-a { padding: 0 24px 20px; color: #9ca3af; display: none; font-size: 15px; }
+  .faq-item.active .faq-a { display: block; }
+
+  .order-box { max-width: 520px; margin: 0 auto; text-align: center; }
+  .price-wrap { display: flex; justify-content: center; align-items: flex-end; gap: 15px; margin-bottom: 30px; }
+  .old-price { text-decoration: line-through; color: #9ca3af; font-size: 24px; }
+  .new-price { font-size: 52px; font-weight: 800; color: #fb923c; line-height: 1; }
+
+  .form-group { margin-bottom: 18px; text-align: left; }
+  .form-group label { display: block; margin-bottom: 6px; font-size: 14px; color: #d1d5db; }
+  input, select { width: 100%; padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.5); color: white; font-size: 16px; transition: border-color 0.2s; }
+  input:focus, select:focus { outline: none; border-color: #fb923c; }
+
+  footer { text-align: center; padding: 50px 20px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 20px; }
+  footer a { color: #fb923c; text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<!-- Анимированный фон: 4 атмосферных фото геймерских комнат (бесплатные стоки) -->
+<div class="bg-slideshow">
+  <div class="bg-img" id="slide1" style="background-image: url('https://images.pexels.com/photos/30469967/pexels-photo-30469967.jpeg?auto=compress&cs=tinysrgb&w=1920'); opacity: 1;"></div>
+  <div class="bg-img" id="slide2" style="background-image: url('https://images.pexels.com/photos/15558114/pexels-photo-15558114.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+  <div class="bg-img" id="slide3" style="background-image: url('https://images.pexels.com/photos/6316065/pexels-photo-6316065.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+  <div class="bg-img" id="slide4" style="background-image: url('https://images.pexels.com/photos/256502/pexels-photo-256502.jpeg?auto=compress&cs=tinysrgb&w=1920');"></div>
+</div>
+<div class="bg-overlay"></div>
+
+<!-- HERO: Первый экран -->
+<section class="container" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 100px 20px 60px;">
+  <div class="urgency-badge">🔥 СКИДКА 30% действует 24 часа! Осталось всего 11 шт.</div>
+  <h1 style="font-size: clamp(32px, 5.5vw, 60px); line-height: 1.15; margin-bottom: 20px;">
+    <span>Подставка для наушников</span><br>с RGB подсветкой — ночник и светильник<br>для геймерского стола
+  </h1>
+  <p style="font-size: 18px; color: #cbd5e1; max-width: 650px; margin-bottom: 36px;">
+    Стильный органайзер с 10 режимами RGB свечения, сенсорным управлением и разборной конструкцией. Идеальная игровая подставка для дома, офиса или подарка геймеру.
+  </p>
+  <div class="glass-card" style="padding: 24px 40px; display: inline-block;">
+    <p style="margin-bottom: 18px; font-size: 17px; color: #4ade80;">✓ Кабель Type-C 1 м в комплекте ✓ Бесплатная доставка</p>
+    <a href="#order" class="btn" style="width: auto; padding: 18px 60px;">Заказать за 699 ₽</a>
+  </div>
+</section>
+
+<!-- УТП и преимущества -->
+<section class="container">
+  <h2 class="section-title">Почему выбирают нашу <span>RGB подставку для наушников</span></h2>
+  <div class="grid-2">
+    <div class="glass-card" style="border-top: 4px solid #4ade80;">
+      <h3 style="font-size: 22px; margin-bottom: 22px; color: #4ade80;">Наш RGB ночник-подставка</h3>
+      <ul class="usp-list">
+        <li>10 режимов RGB подсветки: 7 статичных + 3 динамических</li>
+        <li>Сенсорное управление — одно касание меняет цвет</li>
+        <li>Разборная конструкция, удобно хранить и перевозить</li>
+        <li>Силиконовые уголки — не скользит по столу</li>
+        <li>Кабель Type-C 1 м в комплекте</li>
+      </ul>
+    </div>
+    <div class="glass-card" style="border-top: 4px solid #ef4444; opacity: 0.75;">
+      <h3 style="font-size: 22px; margin-bottom: 22px; color: #ef4444;">Обычная подставка</h3>
+      <ul class="usp-list">
+        <li class="negative">Нет подсветки — просто пластик на столе</li>
+        <li class="negative">Нет сенсора — неудобно</li>
+        <li class="negative">Монолитная — нельзя разобрать</li>
+        <li class="negative">Скользит — царапает стол</li>
+        <li class="negative">Нет кабеля в комплекте</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Галерея фото -->
+<section class="container">
+  <h2 class="section-title">Фото <span>RGB подставки-ночника</span></h2>
+  <div class="gallery-grid">
+    <img src="https://static.mashagpt.ru/dl/mashagpt/rzg2a2g48pdadd7hnuduflpm.webp" alt="Подставка для наушников RGB в интерьере" class="gallery-img">
+    <img src="https://static.mashagpt.ru/dl/mashagpt/snzsql7ulsxbq93ibg12taiu.webp" alt="RGB ночник-подставка на столе геймера" class="gallery-img">
+    <img src="https://static.mashagpt.ru/dl/mashagpt/socfhr9lg147vr6aep2li5j0.webp" alt="Геймерская подставка для наушников с подсветкой" class="gallery-img">
+    <img src="https://static.mashagpt.ru/dl/mashagpt/lopnnh17jt9r1rx7gazsxvns.webp" alt="Светильник-подставка RGB для игровых наушников" class="gallery-img">
+  </div>
+</section>
+
+<!-- Характеристики -->
+<section class="container">
+  <h2 class="section-title">Характеристики <span>и материалы</span></h2>
+  <div class="grid-3">
+    <div class="glass-card" style="text-align: center;">
+      <h3 style="color: #fb923c; font-size: 20px; margin-bottom: 14px;">RGB подсветка</h3>
+      <p style="color: #cbd5e1;">10 режимов: 7 статичных цветов (красный, синий, зелёный, фиолетовый, голубой, жёлтый, белый) и 3 динамических (переливание, поток, монохром). Полное отключение долгим касанием.</p>
+    </div>
+    <div class="glass-card" style="text-align: center;">
+      <h3 style="color: #fb923c; font-size: 20px; margin-bottom: 14px;">Размеры и вес</h3>
+      <p style="color: #cbd5e1;">Высота: 281 мм<br>Основание: 110 × 110 мм<br>Вес: 280 г<br>Подходит для всех полноразмерных наушников</p>
+    </div>
+    <div class="glass-card" style="text-align: center;">
+      <h3 style="color: #fb923c; font-size: 20px; margin-bottom: 14px;">Материалы</h3>
+      <p style="color: #cbd5e1;">Ударопрочный ABS-пластик. Полностью разборная конструкция. Нескользящие силиконовые накладки на основании. Питание: USB Type-C (кабель в комплекте).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section class="container">
+  <h2 class="section-title">Отзывы <span>покупателей</span></h2>
+  <div class="grid-3">
+    <div class="glass-card review-card">
+      <div class="review-header">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Алексей" class="review-avatar" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight: 700; font-size: 16px;">Алексей М.</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #d1d5db;">«Отличная подставка для наушников с RGB подсветкой! Вписалась в сетап идеально. Светит ярко, сенсор чёткий. За свои деньги — просто топ.»</p>
+    </div>
+    <div class="glass-card review-card">
+      <div class="review-header">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face" alt="Марина" class="review-avatar" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight: 700; font-size: 16px;">Марина К.</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #d1d5db;">«Брала в подарок парню. Он в восторге! Ночник смотрится очень атмосферно, кабель длинный, сборка за 10 секунд.»</p>
+    </div>
+    <div class="glass-card review-card">
+      <div class="review-header">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Егор" class="review-avatar" onerror="this.style.display='none'">
+        <div>
+          <div style="font-weight: 700; font-size: 16px;">Егор В.</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: #d1d5db;">«Искал недорогой RGB светильник на стол. Эта подставка-ночник закрыла оба вопроса: и наушники висят красиво, и комната подсвечена.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="container">
+  <h2 class="section-title">Частые <span>вопросы</span></h2>
+  <div style="max-width: 700px; margin: 0 auto;">
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Как управлять RGB подсветкой?</div>
+      <div class="faq-a">На основании подставки расположена сенсорная кнопка. Одно короткое касание — смена цвета, долгое касание — включение/выключение подсветки. Доступно 10 режимов свечения.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Подойдёт ли подставка для больших игровых наушников?</div>
+      <div class="faq-a">Да. Высота стойки 281 мм, чего достаточно для 99% всех полноразмерных наушников, включая модели HyperX, Razer, Logitech, SteelSeries и другие.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Нужно ли покупать кабель отдельно?</div>
+      <div class="faq-a">Нет. Кабель USB Type-C длиной 1 метр уже идёт в комплекте с подставкой.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Как быстро доставка?</div>
+      <div class="faq-a">Доставка по России занимает от 3 до 10 дней в зависимости от региона. Точные сроки уточним при оформлении заказа в ВКонтакте.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('active')">Можно ли использовать как ночник?</div>
+      <div class="faq-a">Абсолютно! Многие покупатели используют подставку именно как настольный RGB ночник-светильник. Мягкая подсветка не бьёт в глаза и создаёт уютную атмосферу.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Форма заказа -->
+<section class="container" id="order">
+  <div class="glass-card order-box">
+    <div class="urgency-badge" style="background: rgba(251, 146, 60, 0.2); color: #fb923c; border-color: #fb923c;">⚡ Скидка 30% — сегодня последний день!</div>
+    <h2 style="font-size: 30px; margin-bottom: 20px;">Оформить заказ</h2>
+    <div class="price-wrap">
+      <div class="old-price">990 ₽</div>
+      <div class="new-price">699 ₽</div>
+    </div>
+    <p style="color: #4ade80; font-size: 15px; margin-bottom: 25px;">✓ Кабель Type-C в комплекте ✓ Бесплатная доставка</p>
+
+    <form action="https://vk.com/grigorich_1969" target="_blank" method="GET">
+      <div class="form-group">
+        <label>Комплектация:</label>
+        <select name="package">
+          <option>1 шт. — 699 руб.</option>
+          <option>2 шт. — 998 руб. (по 499 ₽)</option>
+          <option>4 шт. — 1 996 руб. + Бесплатная доставка</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ваше имя:</label>
+        <input type="text" placeholder="Иван Иванов" required>
+      </div>
+      <div class="form-group">
+        <label>Номер телефона:</label>
+        <input type="tel" placeholder="+7 (999) 000-00-00" required>
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" placeholder="example@mail.ru" required>
+      </div>
+      <button type="submit" class="btn" style="margin-top: 10px;">КУПИТЬ</button>
+      <p style="font-size: 13px; color: #9ca3af; margin-top: 16px;">После отправки вы перейдёте в диалог ВКонтакте для подтверждения заказа и уточнения адреса доставки.</p>
+    </form>
+  </div>
+</section>
+
+<!-- Контакты -->
+<footer>
+  <h3 style="font-size: 20px; margin-bottom: 10px;">Контакты</h3>
+  <p style="color: #cbd5e1; margin-bottom: 6px;">Для заказа и вопросов:</p>
+  <p style="font-size: 18px; font-weight: 700; margin-bottom: 12px;">
+    <a href="https://vk.com/grigorich_1969" target="_blank">vk.com/grigorich_1969</a>
+  </p>
+  <p style="color: #9ca3af; font-size: 14px;">Пишите в любое время — отвечаем быстро!</p>
+  <p style="margin-top: 24px; color: #6b7280; font-size: 13px;">© 2025 RGB-подставка для наушников. Все права защищены.</p>
+</footer>
+
+<script>
+  // Плавная смена фона — слайд-шоу
+  const slides = document.querySelectorAll('.bg-img');
+  let current = 0;
+  setInterval(() => {
+    slides[current].style.opacity = 0;
+    current = (current + 1) % slides.length;
+    slides[current].style.opacity = 1;
+  }, 6000);
+</script>
+
+</body>
+</html>
